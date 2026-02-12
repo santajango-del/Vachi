@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Patni Sahiba ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(to bottom,#fff0f5,#ffd6e8);
+color:#b30059;
+overflow-x:hidden;
+}
+
+/* COMMON */
+.container{
+min-height:100vh;
+text-align:center;
+padding:30px;
+}
+.hidden{display:none;}
+h1{font-size:3em;}
+.big-text{font-size:2em;color:#ff1493;margin:20px 0;}
+.sub-text{font-size:1.2em;}
+
+.icon{
+font-size:4.5em;
+cursor:pointer;
+animation:float 3s infinite;
+}
+@keyframes float{50%{transform:translateY(-15px);}}
+
+/* FLOATING HEARTS */
+.floating{
+position:fixed;
+bottom:-40px;
+font-size:2em;
+animation:rise 8s linear infinite;
+opacity:.8;
+}
+@keyframes rise{
+to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,.3);
+z-index:500;
+display:none;
+max-width:90%;
+}
+.popup button{
+margin-top:15px;
+padding:10px 18px;
+background:#ff1493;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* HEART */
+.heart{
+font-size:6em;
+animation:heartbeat 1.5s infinite;
+cursor:pointer;
+}
+@keyframes heartbeat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.2);}
+}
+
+/* PASSWORD */
+input{
+padding:10px;
+font-size:1.1em;
+border-radius:10px;
+border:2px solid #ff1493;
+text-align:center;
+}
+
+/* BOUQUET */
+.bouquet{
+font-size:6em;
+cursor:pointer;
+animation:float 3s infinite;
+}
+
+/* SCROLL POPUP */
+.scroll-box{
+max-height:300px;
+overflow-y:auto;
+text-align:left;
+font-family:'Great Vibes',cursive;
+font-size:1.3em;
+line-height:1.8;
+padding:15px;
+}
+
+/* TEA */
+.chai{
+font-size:6em;
+cursor:pointer;
+animation:float 3s infinite;
+}
+.chai-msg{
+display:none;
+font-family:'Great Vibes',cursive;
+font-size:1.5em;
+line-height:1.6;
+margin-top:20px;
+}
+
+/* GALLERY */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:15px;
+max-width:900px;
+margin:auto;
+}
+.gallery img{
+width:100%;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+cursor:pointer;
+transition:.3s;
+}
+.gallery img:hover{transform:scale(1.08);}
+
+/* VIEWER */
+.viewer{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.85);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:300;
+}
+.viewer img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+/* END */
+.bunny,.teddy{
+font-size:6em;
+animation:float 3s infinite;
+}
+
+/* BUTTON */
+.btn{
+padding:12px 22px;
+background:#ff69b4;
+color:white;
+border:none;
+border-radius:12px;
+font-size:1.1em;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* HEART GAME */
+.game-area{
+position:relative;
+width:100%;
+height:400px;
+background:linear-gradient(to bottom,#ffe4e1,#ffb6c1);
+border-radius:20px;
+overflow:hidden;
+margin:20px auto;
+max-width:600px;
+}
+.falling-heart{
+position:absolute;
+font-size:2em;
+cursor:pointer;
+animation:fall 5s linear infinite;
+}
+@keyframes fall{
+from{top:-50px;}
+to{top:450px;}
+}
+.score{
+font-size:1.5em;
+margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* FLOATING HEARTS */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="floating";
+f.innerText=Math.random()>0.5?"💖":"🌸";
+f.style.left=Math.random()*100+"%";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),8000);
+},700);
+
+/* PAGE SWITCH */
+function show(id){
+document.querySelectorAll('.container').forEach(e=>e.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+/* IMAGE VIEW */
+function openImg(src){
+document.getElementById("viewer").style.display="flex";
+document.getElementById("viewImg").src=src;
+}
+
+/* PASSWORD CHECK */
+function checkPass(){
+let v=document.getElementById("pass").value.toLowerCase();
+if(v==="vachi"){show("bouquetPage");}
+else alert("Wrong password 😜");
+}
+
+/* POPUP */
+function popup(html){
+let p=document.getElementById("popup");
+p.innerHTML=html+'<br><button onclick="closePop()">Aww 🥰</button>';
+p.style.display="block";
+}
+function closePop(){document.getElementById("popup").style.display="none";}
+
+/* TEA */
+function showTeaMsg(){
+document.getElementById("chaiMsg").style.display="block";
+}
+
+/* LOVE LANG */
+function showLang(){
+document.getElementById("langPop").style.display="block";
+}
+
+/* CLOSE LANG */
+function closeLang(){
+document.getElementById("langPop").style.display="none";
+}
+
+/* HEART GAME */
+let score=0;
+let gameInterval;
+function startGame(){
+score=0;
+document.getElementById("score").innerText="Score: 0";
+let area=document.getElementById("gameArea");
+area.innerHTML=""; // Clear previous hearts
+gameInterval=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="falling-heart";
+heart.innerText="💖";
+heart.style.left=Math.random()*90+"%";
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerText="Score: "+score;
+this.remove();
+};
+area.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+},1000);
+setTimeout(()=>{clearInterval(gameInterval); alert("Game Over! Your score: "+score+" 💖");},30000);
+}
+function stopGame(){
+clearInterval(gameInterval);
+}
+
+/* LOVE LETTER POPUP */
+function showLoveLetter(page){
+let messages={
+welcome: "My dearest Patni Sahiba, from the moment I saw you, my heart knew it was home. You are my everything, my forever. ❤️",
+heartPage: "In your eyes, I see the world. In your smile, I find my peace. You are the beat of my heart. 💕",
+bouquetPage: "Like these roses, my love for you blooms endlessly. Pink and white, pure and passionate, just like us. 🌸",
+chaiPage: "Even the simplest moments with you, like sharing chai, turn into the sweetest memories. You make everything magical. ☕",
+galleryPage: "Every photo captures a piece of our love story. Looking at them, I fall in love with you all over again. 📸",
+end: "Forever isn't long enough with you. You are my past, present, and future. I love you endlessly. ♾️"
+};
+popup(messages[page]);
+}
+</script>
+
+<!-- POPUPS -->
+<div class="popup" id="popup"></div>
+
+<div class="popup" id="langPop">
+<h2>I Love You in 500+ Languages ❤️</h2>
+<div class="scroll-box">
+I love you – English ❤️<br>
+Je t’aime – French 💕<br>
+Ti amo – Italian 💖<br>
+Te amo – Spanish 💘<br>
+Ich liebe dich – German 🌸<br>
+Main tumse pyaar karta hoon – Hindi 💞<br>
+Aishiteru – Japanese 💓<br>
+Saranghae – Korean 💗<br>
+Ya tebya lyublyu – Russian 💝<br>
+Ana behibek – Arabic 💕<br><br>
+…and 490+ more ways to say the same thing —
+<strong>I LOVE YOU FOREVER.</strong>
+</div>
+<button onclick="closeLang()">Close 💗</button>
+</div>
+
+<!-- WELCOME -->
+<div class="container" id="welcome">
+<h1>Welcome My Patni Sahiba ❤️</h1>
+<div class="big-text">8 Feb → Lifetime ♾️</div>
+<p class="sub-text">Tap the heart to begin</p>
+<div class="heart" onclick="show('gamePage')">💖</div>
+<button class="btn" onclick="showLoveLetter('welcome')">Read Love Letter 💌</button>
+</div>
+
+<!-- HEART GAME -->
+<div class="container hidden" id="gamePage">
+<h2 class="big-text">Heart Catching Game 💖</h2>
+<p class="sub-text">Click the falling hearts to score! Game lasts 30 seconds.</p>
+<div id="score" class="score">Score: 0</div>
+<div class="game-area" id="gameArea"></div>
+<button class="btn" onclick="startGame()">Start Game 🎮</button>
+<button class="btn" onclick="stopGame()">Stop Game</button>
+<br>
+<button class="btn" onclick="show('heartPage')">Next 🔒</button>
+<button class="btn" onclick="showLoveLetter('heartPage')">Read Love Letter 💌</button>
+</div>
+
+<!-- HEART PASSWORD -->
+<div class="container hidden" id="heartPage">
+<h2 class="big-text">Together we become…</h2>
+<input id="pass" placeholder="password">
+<br>
+<button class="btn" onclick="checkPass()">Unlock ❤️</button>
+<button class="btn" onclick="showLoveLetter('heartPage')">Read Love Letter 💌</button>
+</div>
+
+<!-- BOUQUET -->
+<div class="container hidden" id="bouquetPage">
+<h2 class="big-text">Pink & White Roses for You 🌸🤍</h2>
+<div class="bouquet" onclick="popup('You are my forever. My heart chooses you every single day.')">💐</div>
+<br>
+<button class="btn" onclick="showLang()">I Love You 🌍</button>
+<br>
+<button class="btn" onclick="show('chaiPage')">Next ☕</button>
+<button class="btn" onclick="showLoveLetter('bouquetPage')">Read Love Letter 💌</button>
+</div>
+
+<!-- TEA -->
+<div class="container hidden" id="chaiPage">
+<h2 class="big-text">Chai Time ☕</h2>
+<div class="chai" onclick="showTeaMsg()">☕</div>
+<div class="chai-msg" id="chaiMsg">
+I don’t even like tea, but if I drink it once from your lips,
+even tasteless tea turns into sugar syrup.
+How could I not love it when it touches your lips?
+</div>
+<br>
+<button class="btn" onclick="show('galleryPage')">Next 📸</button>
+<button class="btn" onclick="showLoveLetter('chaiPage')">Read Love Letter 💌</button>
+</div>
+
+<!-- GALLERY -->
+<div class="container hidden" id="galleryPage">
+<h2 class="big-text">Our Memories 📸</h2>
+<div class="gallery">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20241216-WA0003.jpg" onclick="openImg(this.src)">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20241216-WA0007.jpg" onclick="openImg(this.src)">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20250707-WA0011.jpg" onclick="openImg(this.src)">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20250707-WA0013(1).jpg" onclick="openImg(this.src)">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20250710-WA0040.jpg" onclick="openImg(this.src)">
+<img src="https://raw.githubusercontent.com/santajango-del/Love-site/main/IMG-20260102-WA0003.jpg" onclick="openImg(this.src)">
+</div>
+<br>
+<button class="btn" onclick="show('end')">Forever ♾️</button>
+<button class="btn" onclick="showLoveLetter('galleryPage')">Read Love Letter 💌</button>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="viewer" id="viewer" onclick="this.style.display='none'">
+<img id="viewImg">
+</div>
+
+<!-- END -->
+<div class="container hidden" id="end">
+<h2 class="big-text">Forever Means Us ♾️</h2>
+<div class="teddy">🧸❤️</div>
+<div class="bunny">🐰💖</div>
+<h1 style="font-family:'Great Vibes',cursive;">We Are Forever</h1>
+<button class="btn" onclick="showLoveLetter('end')">Read Love Letter 💌</button>
+</div>
+
+</body>
+</html>
